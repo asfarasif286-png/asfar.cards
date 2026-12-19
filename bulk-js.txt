@@ -1,0 +1,18 @@
+(()=>{'use strict';
+const A=AsfarCard,$=s=>document.querySelector(s);let out=[];
+$('#base').value=new URL('card.html',location.href).href;
+$('#csv').value='to,from,msg,t\nAhmed Khan,Northwind Ltd,"Thank you for a great year, and best wishes for 2027.",corporate\nSara,Asfar AI Studio,Happy New Year!,newyear';
+function csv(t){const r=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"')q=true;else if(c===','){row.push(f);f=''}
+ else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);r.push(row);row=[];f=''}else f+=c}
+ row.push(f);r.push(row);return r.filter(x=>x.join('').trim())}
+$('#go').addEventListener('click',()=>{const rows=csv($('#csv').value),hd=rows.shift().map(x=>x.trim().toLowerCase()),tb=$('#tb');tb.replaceChildren();out=[];
+ let base;try{base=new URL($('#base').value)}catch(e){$('#st').textContent='Enter a full address such as https://yoursite.netlify.app/card.html';return}
+ rows.forEach(r=>{const o={};hd.forEach((h,i)=>o[h]=r[i]);const c=A.clean(o);base.search=A.toQuery(c);out.push([c.to,base.href]);
+  const tr=tb.insertRow();tr.insertCell().textContent=c.to||'(no name)';tr.insertCell().textContent=base.href})
+ $('#dl').disabled=!out.length;$('#st').textContent=out.length+' links ready'});
+$('#dl').addEventListener('click',()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ const b=new Blob(['name,link\n'+out.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='card-links.csv';a.click();URL.revokeObjectURL(a.href)});
+})();

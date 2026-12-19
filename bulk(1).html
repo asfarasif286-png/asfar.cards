@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk links · Asfar AI Studio</title><link rel="stylesheet" href="assets/editor.css"></head><body>
+<header><b>Asfar AI Studio</b><span>Bulk link generator</span><a href="index.html">Card Studio</a></header>
+<main style="grid-template-columns:1fr"><div class="out">
+<label>Site address of card.html<input id="base"></label>
+<label>Paste CSV (header row: to,from,msg,t and optional b1,b2,ac,fx)<textarea id="csv" style="min-height:180px"></textarea></label>
+<div class="row"><button class="btn p" id="go" type="button">Generate links</button><button class="btn" id="dl" type="button" disabled>Download CSV</button></div>
+<span id="st" aria-live="polite"></span><table id="tb"></table></div></main>
+<script src="assets/engine.js"></script><script src="assets/bulk.js"></script></body></html>
